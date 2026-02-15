@@ -1,0 +1,13 @@
+
+services:
+  victim-server:
+    image: rastasheep/ubuntu-sshd
+    container_name: victim_server
+   
+    privileged: true
+    cap_add:
+      - NET_ADMIN
+    command: sh -c "apt-get update && apt-get install -y iptables && /usr/sbin/sshd -D -e"
+    ports:
+      - "2222:22"
+    restart: always
